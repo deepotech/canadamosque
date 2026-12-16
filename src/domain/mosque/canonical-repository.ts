@@ -11,6 +11,7 @@ import { ProcessedMosqueRecord } from "@/pipeline/types";
 
 import { getCityConfigByName } from "../city/city-config";
 import { getNearbyPublishedMosques } from "./nearby";
+import { loadAllPublishedCityRecords } from "./city-dataset-registry";
 
 // In-memory cache loaded lazily from canonical published.json files across Canada
 let cachedMosques: Mosque[] | null = null;
@@ -37,40 +38,7 @@ async function loadCanonicalMosques(): Promise<Mosque[]> {
   if (cachedMosques) return cachedMosques;
 
   try {
-    const [
-      torontoMod,
-      ottawaMod,
-      mississaugaMod,
-      bramptonMod,
-      vancouverMod,
-      calgaryMod,
-      edmontonMod,
-      montrealMod,
-      winnipegMod,
-    ] = await Promise.all([
-      import("@/data/toronto/published.json"),
-      import("@/data/cities/ottawa/published.json"),
-      import("@/data/cities/mississauga/published.json"),
-      import("@/data/cities/brampton/published.json"),
-      import("@/data/cities/vancouver/published.json"),
-      import("@/data/cities/calgary/published.json"),
-      import("@/data/cities/edmonton/published.json"),
-      import("@/data/cities/montreal/published.json"),
-      import("@/data/cities/winnipeg/published.json"),
-    ]);
-
-    const allRecords: ProcessedMosqueRecord[] = [
-      ...((torontoMod.default || torontoMod) as unknown as ProcessedMosqueRecord[]),
-      ...((ottawaMod.default || ottawaMod) as unknown as ProcessedMosqueRecord[]),
-      ...((mississaugaMod.default || mississaugaMod) as unknown as ProcessedMosqueRecord[]),
-      ...((bramptonMod.default || bramptonMod) as unknown as ProcessedMosqueRecord[]),
-      ...((vancouverMod.default || vancouverMod) as unknown as ProcessedMosqueRecord[]),
-      ...((calgaryMod.default || calgaryMod) as unknown as ProcessedMosqueRecord[]),
-      ...((edmontonMod.default || edmontonMod) as unknown as ProcessedMosqueRecord[]),
-      ...((montrealMod.default || montrealMod) as unknown as ProcessedMosqueRecord[]),
-      ...((winnipegMod.default || winnipegMod) as unknown as ProcessedMosqueRecord[]),
-    ];
-
+    const allRecords = await loadAllPublishedCityRecords();
     cachedMosques = allRecords.map((item) => toDomainMosque(item));
     return cachedMosques;
   } catch (err) {

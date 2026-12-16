@@ -1,4 +1,5 @@
 import { Mosque } from "../mosque/types";
+import { getPublishedCityConfigs } from "../city/city-registry";
 
 export interface SupportedArea {
   slug: string;
@@ -9,145 +10,21 @@ export interface SupportedArea {
   municipalities: string[];
 }
 
-export const SUPPORTED_AREAS: Record<string, SupportedArea> = {
-  toronto: {
-    slug: "toronto",
-    name: "Toronto",
-    province: "ON",
-    provinceFullName: "Ontario",
-    isMetropolis: true,
-    municipalities: [
-      "Toronto",
-      "Scarborough",
-      "North York",
-      "Etobicoke",
-      "East York",
-      "York",
-    ],
-  },
-  ottawa: {
-    slug: "ottawa",
-    name: "Ottawa",
-    province: "ON",
-    provinceFullName: "Ontario",
-    isMetropolis: true,
-    municipalities: [
-      "Ottawa",
-      "Nepean",
-      "Gloucester",
-      "Orléans",
-      "Edwards",
-      "Cumberland",
-      "Kanata",
-      "Stittsville",
-      "Vanier",
-    ],
-  },
-  mississauga: {
-    slug: "mississauga",
-    name: "Mississauga",
-    province: "ON",
-    provinceFullName: "Ontario",
-    isMetropolis: true,
-    municipalities: [
-      "Mississauga",
-      "Streetsville",
-      "Port Credit",
-      "Malton",
-      "Meadowvale",
-      "Cooksville",
-    ],
-  },
-  brampton: {
-    slug: "brampton",
-    name: "Brampton",
-    province: "ON",
-    provinceFullName: "Ontario",
-    isMetropolis: true,
-    municipalities: [
-      "Brampton",
-      "Bramalea",
-      "Mount Pleasant",
-      "Castlemore",
-      "Springdale",
-    ],
-  },
-  vancouver: {
-    slug: "vancouver",
-    name: "Vancouver",
-    province: "BC",
-    provinceFullName: "British Columbia",
-    isMetropolis: true,
-    municipalities: [
-      "Vancouver",
-      "Downtown Vancouver",
-      "Kitsilano",
-      "West End",
-      "Strathcona",
-      "Mount Pleasant",
-    ],
-  },
-  calgary: {
-    slug: "calgary",
-    name: "Calgary",
-    province: "AB",
-    provinceFullName: "Alberta",
-    isMetropolis: true,
-    municipalities: [
-      "Calgary",
-      "Downtown Calgary",
-      "Forest Lawn",
-      "Bowness",
-      "Beltline",
-    ],
-  },
-  edmonton: {
-    slug: "edmonton",
-    name: "Edmonton",
-    province: "AB",
-    provinceFullName: "Alberta",
-    isMetropolis: true,
-    municipalities: [
-      "Edmonton",
-      "Downtown Edmonton",
-      "Strathcona",
-      "Mill Woods",
-      "Castledowns",
-    ],
-  },
-  montreal: {
-    slug: "montreal",
-    name: "Montreal",
-    province: "QC",
-    provinceFullName: "Quebec",
-    isMetropolis: true,
-    municipalities: [
-      "Montreal",
-      "Montréal",
-      "Saint-Laurent",
-      "Saint-Léonard",
-      "Lachine",
-      "Lasalle",
-      "Verdun",
-      "Pierrefonds",
-      "Ahuntsic",
-      "Outremont",
-    ],
-  },
-  winnipeg: {
-    slug: "winnipeg",
-    name: "Winnipeg",
-    province: "MB",
-    provinceFullName: "Manitoba",
-    isMetropolis: true,
-    municipalities: [
-      "Winnipeg",
-      "Downtown Winnipeg",
-      "St. Boniface",
-      "St. Vital",
-      "Fort Garry",
-    ],
-  },
+const METROPOLIS_AREAS: Record<string, SupportedArea> = Object.fromEntries(
+  getPublishedCityConfigs().map((cfg) => [
+    cfg.slug,
+    {
+      slug: cfg.slug,
+      name: cfg.name,
+      province: cfg.province,
+      provinceFullName: cfg.provinceFullName,
+      isMetropolis: true,
+      municipalities: cfg.knownMunicipalities,
+    },
+  ])
+);
+
+const TORONTO_BOROUGH_AREAS: Record<string, SupportedArea> = {
   // Toronto boroughs & historical areas for backward compatibility
   scarborough: {
     slug: "scarborough",
@@ -189,6 +66,11 @@ export const SUPPORTED_AREAS: Record<string, SupportedArea> = {
     isMetropolis: false,
     municipalities: ["York"],
   },
+};
+
+export const SUPPORTED_AREAS: Record<string, SupportedArea> = {
+  ...METROPOLIS_AREAS,
+  ...TORONTO_BOROUGH_AREAS,
 };
 
 export const SUPPORTED_AREA_SLUGS = Object.keys(SUPPORTED_AREAS);
