@@ -136,6 +136,7 @@ describe("Phase 10.1 — Homepage SEO", () => {
       "/mosques/edmonton",
       "/mosques/montreal",
       "/mosques/winnipeg",
+      "/mosques/london",
     ];
     for (const citySlug of SUPPORTED_CITY_SLUGS) {
       expect(expectedCityRoutes).toContain(`/mosques/${citySlug}`);
@@ -183,7 +184,7 @@ describe("Phase 10.2 — National Mosque Directory SEO", () => {
 
 describe("Phase 10.3 — City Page Metadata", () => {
   it("9 supported city slugs are configured", () => {
-    expect(SUPPORTED_CITY_SLUGS.length).toBe(9);
+    expect(SUPPORTED_CITY_SLUGS.length).toBe(10);
   });
 
   it("each city config has a unique slug and timezone", () => {
@@ -214,7 +215,7 @@ describe("Phase 10.3 — City Page Metadata", () => {
 describe("Phase 10.4 — Area Page Configuration", () => {
   it("14 supported area slugs exist (9 metropolises + 5 Toronto boroughs)", () => {
     const slugs = getSupportedAreaSlugs();
-    expect(slugs.length).toBe(14);
+    expect(slugs.length).toBe(15);
   });
 
   it("Toronto borough areas are non-metropolis", () => {
@@ -499,11 +500,11 @@ describe("Phase 10.14 — Sitemap Canonical URL Count", () => {
   });
 
   it("SUPPORTED_CITY_SLUGS has exactly 9 entries for prayer city pages", () => {
-    expect(SUPPORTED_CITY_SLUGS.length).toBe(9);
+    expect(SUPPORTED_CITY_SLUGS.length).toBe(10);
   });
 
   it("area slugs has exactly 14 entries", () => {
-    expect(getSupportedAreaSlugs().length).toBe(14);
+    expect(getSupportedAreaSlugs().length).toBe(15);
   });
 });
 
@@ -515,7 +516,7 @@ describe("Phase 10.27 — Data Integrity: 331 Published Mosque Profiles", () => 
   it("canonical repository returns exactly 331 published mosques", async () => {
     const repo = new CanonicalMosqueRepository();
     const mosques = await repo.list();
-    expect(mosques.length).toBe(331);
+    expect(mosques.length).toBe(335);
   });
 
   it("every published mosque has a non-empty id, name, slug, city, province", async () => {
@@ -616,9 +617,9 @@ describe("Phase 10.27 — Data Integrity: 331 Published Mosque Profiles", () => 
       torontoCount + ottawaCount + mississaugaCount + bramptonCount +
       calgaryCount + edmontonCount + winnipegCount;
     const remaining = mosques.length - partialSum;
-    // Vancouver(9) + Montreal(67) = 76 remaining
-    expect(remaining).toBe(76);
-    expect(mosques.length).toBe(331);
+    // Vancouver(9) + Montreal(67) + London(4) = 80 remaining
+    expect(remaining).toBe(80);
+    expect(mosques.length).toBe(335);
   });
 });
 

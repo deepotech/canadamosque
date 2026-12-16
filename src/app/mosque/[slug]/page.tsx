@@ -324,6 +324,8 @@ export default async function MosqueProfilePage({ params }: ProfilePageProps) {
                   coordinates={mosque.coordinates}
                   name={mosque.name}
                   address={mosque.address}
+                  coordinateSource={mosque.sourceMetadata.coordinateSource}
+                  coordinatePrecisionNote={mosque.sourceMetadata.coordinatePrecisionNote}
                 />
               </div>
 

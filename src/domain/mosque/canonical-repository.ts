@@ -68,12 +68,20 @@ function toDomainMosque(rec: ProcessedMosqueRecord): Mosque {
     iqamahSchedule: null, // Zero fabrication: unverified in source
     jummahSchedule: null, // Zero fabrication: unverified in source
     sourceMetadata: {
-      sourceName: "google_places",
+      sourceName:
+        rec.provenance.sourceName ??
+        (rec.provenance.placeId || rec.provenance.cid ? "google_places" : "official_verification"),
       rawId: rec.id,
       googleCid: rec.provenance.cid,
       placeId: rec.provenance.placeId,
       rating: rec.provenance.rating,
       reviewCount: rec.provenance.reviewsCount,
+      ...(rec.provenance.coordinateSource !== undefined
+        ? { coordinateSource: rec.provenance.coordinateSource }
+        : {}),
+      ...(rec.provenance.coordinatePrecisionNote !== undefined
+        ? { coordinatePrecisionNote: rec.provenance.coordinatePrecisionNote }
+        : {}),
       lastIngestedAt: rec.provenance.ingestedAt,
       lastVerifiedAt: null,
       confidenceScore: 0.95,

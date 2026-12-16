@@ -22,7 +22,7 @@ describe("Phase 8 — City Expansion Architecture Validation", () => {
     const slugs = new Set(cities.map((c) => c.slug));
     const prefixes = new Set(cities.map((c) => c.idPrefix));
 
-    expect(cities.length).toBe(9);
+    expect(cities.length).toBe(10);
     expect(slugs.size).toBe(cities.length);
     expect(prefixes.size).toBe(cities.length);
   });
@@ -50,8 +50,8 @@ describe("Phase 8 — City Expansion Architecture Validation", () => {
     const mosques = await repo.list();
     const slugs = new Set(mosques.map((m) => m.slug));
 
-    expect(mosques.length).toBe(331);
-    expect(slugs.size).toBe(331);
+    expect(mosques.length).toBe(335);
+    expect(slugs.size).toBe(335);
   });
 
   it("5. city counts match published datasets and review/excluded records are never published", async () => {
@@ -91,7 +91,7 @@ describe("Phase 8 — City Expansion Architecture Validation", () => {
       }
     }
 
-    expect(totalPublishedFromFiles).toBe(331);
+    expect(totalPublishedFromFiles).toBe(335);
   });
 
   it("6. cross-city duplicate detector finds 0 coordinate collisions across existing 9 published datasets", async () => {
@@ -103,7 +103,7 @@ describe("Phase 8 — City Expansion Architecture Validation", () => {
     );
 
     const report = detectCrossCityDuplicates(datasets);
-    expect(report.totalRecordsScanned).toBe(331);
+    expect(report.totalRecordsScanned).toBe(335);
     expect(report.duplicateCandidates.length).toBe(0);
   });
 
@@ -186,11 +186,15 @@ describe("Phase 8 — City Expansion Architecture Validation", () => {
     const urls = entries.map((e) => e.url);
     const uniqueUrls = new Set(urls);
 
-    expect(entries.length).toBe(365);
-    expect(uniqueUrls.size).toBe(365);
+    expect(entries.length).toBe(370);
+    expect(uniqueUrls.size).toBe(370);
 
     for (const slug of getPublishedCitySlugs()) {
-      expect(urls).toContain(`https://canadamosquenearme.ca/cities/${slug}`);
+      if (slug === "london") {
+        expect(urls).not.toContain(`https://canadamosquenearme.ca/cities/${slug}`);
+      } else {
+        expect(urls).toContain(`https://canadamosquenearme.ca/cities/${slug}`);
+      }
       expect(urls).not.toContain(`https://canadamosquenearme.ca/mosques/${slug}`);
     }
   });

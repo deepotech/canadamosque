@@ -14,7 +14,7 @@ import {
 import { MosqueCard } from "@/components/finder/MosqueCard";
 import { toMosqueCardItem } from "@/domain/mosque/card-model";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
-import { getProvinceByCode } from "@/domain/seo/province-city-seo";
+import { getProvinceByCode, isCityEligibleForSeo } from "@/domain/seo/province-city-seo";
 
 // Generate static params for all supported area slugs across Canada
 export function generateStaticParams() {
@@ -40,10 +40,19 @@ export async function generateMetadata({ params }: { params: Promise<{ area: str
     ? `Find mosques, Islamic centers, and musallas in ${areaDef.name}, ${areaDef.provinceFullName}. Browse verified addresses, directions, facilities, and calculated prayer times. Find a mosque near you in ${areaDef.name}.`
     : `Find mosques and prayer locations in ${areaDef.name}, ${areaDef.provinceFullName}. View verified addresses, directions, and facilities near you.`;
 
+  let noIndex = false;
+  if (areaDef.isMetropolis) {
+    const repo = new CanonicalMosqueRepository();
+    const allMosques = await repo.list();
+    const areaMosques = filterMosquesByArea(allMosques, areaDef.slug);
+    noIndex = !isCityEligibleForSeo(areaMosques.length);
+  }
+
   return constructMetadata({
     title: titleBase,
     description,
     canonicalPath: areaDef.isMetropolis ? `/cities/${areaDef.slug}` : `/mosques/${areaDef.slug}`,
+    noIndex,
   });
 }
 

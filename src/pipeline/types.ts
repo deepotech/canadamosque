@@ -71,12 +71,15 @@ export interface NormalizedAddress {
 export interface NormalizedProvenance {
   sourceFile: string;
   sourceIndex: number;
+  sourceName?: "google_places" | "community_submission" | "official_verification";
   cid: string | null;
   placeId: string | null;
   rawCategoryName: string | null;
   rawCategories: string[];
   rating: number | null;
   reviewsCount: number | null;
+  coordinateSource?: string | null;
+  coordinatePrecisionNote?: string | null;
   ingestedAt: string;
 }
 

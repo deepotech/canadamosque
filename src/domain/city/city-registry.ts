@@ -468,7 +468,38 @@ export const CANADIAN_CITY_REGISTRY: Record<string, UnifiedCityConfig> = {
       "St. James",
     ],
     metroRegion: "Winnipeg Metropolitan Region",
-  }
+  },
+  london: {
+    slug: "london",
+    name: "London",
+    displayName: "London, ON",
+    province: "ON",
+    provinceFullName: "Ontario",
+    timezone: "America/Toronto",
+    idPrefix: "lon",
+    rawFilePath: "data/staging/phase-10-six-cities/london.json",
+    outputDir: "src/data/cities/london",
+    publicationStatus: "PUBLISHED",
+    canonicalCityUrl: "/cities/london",
+    canonicalMosqueRoute: "/mosques/london",
+    canonicalPrayerRoute: "/prayer-times/london",
+    representativeCoordinates: {
+      latitude: 42.9849,
+      longitude: -81.2453,
+    },
+    geoBounds: {
+      minLat: 42.82,
+      maxLat: 43.08,
+      minLng: -81.42,
+      maxLng: -81.08,
+    },
+    knownMunicipalities: ["London"],
+    pipelineMunicipalities: ["London"],
+    metroRegion: "Southwestern Ontario",
+    seo: {
+      minMosqueCount: 5,
+    },
+  },
 };
 
 export function getAllRegistryCities(): UnifiedCityConfig[] {

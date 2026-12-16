@@ -85,6 +85,7 @@ export const SUPPORTED_CITIES = [
   "Edmonton",
   "Montreal",
   "Winnipeg",
+  "London",
   "Scarborough",
   "North York",
   "Etobicoke",

@@ -217,7 +217,7 @@ describe("Canonical Directory Integration - All 331 Published Mosques", () => {
 
   it("verifies all 331 published mosque profiles generate nearby mosque links", async () => {
     const all = await repo.list();
-    expect(all).toHaveLength(331);
+    expect(all).toHaveLength(335);
 
     const publishedSlugs = new Set(all.map((m) => m.slug));
     const publishedIds = new Set(all.map((m) => m.id));

@@ -110,6 +110,14 @@ const CITY_DESCRIPTIONS: Record<
     localAreasLabel: "Winnipeg Neighborhoods & Communities",
     localAreas: ["Central Winnipeg", "St. Vital", "Transcona", "Fort Garry", "St. Boniface"],
   },
+  london: {
+    intro: (count) =>
+      `London's Muslim community is served by ${count} verified mosques and Islamic centers in Southwestern Ontario. Each listing reflects verified official institution details and municipal address coordinates.`,
+    subtext:
+      "View verified street addresses, municipal address coordinates, and daily solar prayer times calculated for London, Ontario. Unverified schedules or facilities are omitted rather than assumed.",
+    localAreasLabel: "London, ON Coverage",
+    localAreas: ["London"],
+  },
 };
 
 export function generateStaticParams() {
@@ -456,6 +464,25 @@ export default async function CityLandingPage({ params }: CityPageProps) {
             ))}
           </div>
         </section>
+
+        {/* Coordinate Provenance & Attribution Notice (when ODA/municipal coordinates are used) */}
+        {mosques.some((m) => Boolean(m.sourceMetadata.coordinateSource)) && (
+          <section
+            aria-label="Coordinate Source and Open Data Attribution"
+            className="mb-8 rounded-xl border border-stone-200 bg-stone-50 p-5 text-xs text-stone-600 space-y-1.5"
+          >
+            <p className="font-semibold text-stone-800">
+              Coordinate Provenance &amp; Open Data Attribution
+            </p>
+            <p>
+              Map coordinates for {config.name} represent municipal address / parcel points from{" "}
+              <span className="font-medium text-stone-800">Statistics Canada ODA_ON_v1</span>, not
+              confirmed building entrances.
+            </p>
+            <p>Contains information licensed under the Open Government Licence – Canada.</p>
+            <p>Contains information sourced from the open data portal of the City of London.</p>
+          </section>
+        )}
 
         {/* Related / Sibling Canadian Cities */}
         {relatedCities.length > 0 && (

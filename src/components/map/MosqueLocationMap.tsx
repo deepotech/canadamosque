@@ -9,6 +9,8 @@ interface MosqueLocationMapProps {
   address: string;
   zoom?: number;
   className?: string;
+  coordinateSource?: string | null;
+  coordinatePrecisionNote?: string | null;
 }
 
 export function MosqueLocationMap({
@@ -17,6 +19,8 @@ export function MosqueLocationMap({
   address,
   zoom = 15,
   className = "",
+  coordinateSource,
+  coordinatePrecisionNote,
 }: MosqueLocationMapProps) {
   const [loadInteractive, setLoadInteractive] = useState(false);
 
@@ -77,6 +81,11 @@ export function MosqueLocationMap({
           <span className="font-mono text-stone-700">
             {coordinates.latitude.toFixed(4)}, {coordinates.longitude.toFixed(4)}
           </span>
+          {coordinatePrecisionNote && (
+            <span className="block text-[10px] text-stone-500 mt-0.5">
+              {coordinatePrecisionNote}
+            </span>
+          )}
         </div>
         <div className="flex items-center gap-3">
           <a
@@ -91,6 +100,13 @@ export function MosqueLocationMap({
           <span>© OpenStreetMap contributors</span>
         </div>
       </div>
+      {coordinateSource && (
+        <div className="px-4 py-2 bg-stone-50/70 border-t border-stone-100 text-[10px] text-stone-500 space-y-0.5">
+          <p>Coordinate source: {coordinateSource}</p>
+          <p>Contains information licensed under the Open Government Licence – Canada.</p>
+          <p>Contains information sourced from the open data portal of the City of London.</p>
+        </div>
+      )}
     </div>
   );
 }

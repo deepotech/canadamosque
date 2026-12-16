@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { CanonicalMosqueRepository } from "@/domain/mosque/canonical-repository";
 import { getSupportedAreaSlugs, getAreaBySlug } from "@/domain/geo/area-slugs";
-import { SUPPORTED_CITY_SLUGS } from "@/domain/city/city-config";
-import { PROVINCE_SLUGS } from "@/domain/seo/province-city-seo";
+import { SUPPORTED_CITY_SLUGS, getCityConfigByName } from "@/domain/city/city-config";
+import { PROVINCE_SLUGS, isCityEligibleForSeo } from "@/domain/seo/province-city-seo";
 
 /**
  * Deterministic build-time date used as lastModified for sitemap entries.
@@ -67,8 +67,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  // Clean City landing page routes
-  const cityRoutes: MetadataRoute.Sitemap = SUPPORTED_CITY_SLUGS.map((slug) => ({
+  // Dynamic canonical mosque profile pages from verified published dataset ONLY
+  const repo = new CanonicalMosqueRepository();
+  const publishedMosques = await repo.list();
+
+  // Count published mosques per city slug for SEO eligibility gating
+  const cityMosqueCounts = new Map<string, number>();
+  for (const m of publishedMosques) {
+    const cityCfg = getCityConfigByName(m.city);
+    if (cityCfg) {
+      cityMosqueCounts.set(cityCfg.slug, (cityMosqueCounts.get(cityCfg.slug) ?? 0) + 1);
+    }
+  }
+
+  // Clean City landing page routes (exclude cities below minMosqueCount threshold)
+  const cityRoutes: MetadataRoute.Sitemap = SUPPORTED_CITY_SLUGS.filter((slug) =>
+    isCityEligibleForSeo(cityMosqueCounts.get(slug) ?? 0)
+  ).map((slug) => ({
     url: `${baseUrl}/cities/${slug}`,
     lastModified: BUILD_DATE,
     changeFrequency: "weekly",
@@ -96,10 +111,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "daily",
     priority: 0.8,
   }));
-
-  // Dynamic canonical mosque profile pages from verified published dataset ONLY
-  const repo = new CanonicalMosqueRepository();
-  const publishedMosques = await repo.list();
 
   const mosqueRoutes: MetadataRoute.Sitemap = publishedMosques.map((m) => ({
     url: `${baseUrl}/mosque/${m.slug}`,

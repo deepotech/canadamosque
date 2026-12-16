@@ -207,6 +207,11 @@ const CITY_METADATA_DEFINITIONS: Record<
     description: (name, _prov, full, count) =>
       `Find ${count} verified mosques and Islamic centers in ${name}, ${full}. Browse verified addresses, facilities, driving directions, and daily prayer times.`,
   },
+  london: {
+    title: (name, prov, count) => `Mosques in ${name}, ${prov} (${count} Locations)`,
+    description: (name, _prov, full, count) =>
+      `Find ${count} verified mosques and Islamic centers in ${name}, ${full}. View verified addresses, municipal map coordinates, and calculated daily prayer times.`,
+  },
 };
 
 /**
@@ -237,10 +242,13 @@ export function generateCityMetadata(
     ? `Find ${mosqueCount} verified mosques, Islamic centers, and musallas in ${config.name}, ${config.provinceFullName}. Trouvez une mosquée près de chez vous à ${config.name}.`
     : `Find ${mosqueCount} verified mosques and Islamic centers in ${config.name}, ${config.provinceFullName}. Access addresses, calculated prayer times, facilities, and driving directions.`;
 
+  const noIndex = !isCityEligibleForSeo(mosqueCount);
+
   return constructMetadata({
     title,
     description,
     canonicalPath: `/cities/${config.slug}`,
+    noIndex,
   });
 }
 

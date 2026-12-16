@@ -67,6 +67,8 @@ export interface MosqueSourceMetadata {
   placeId?: string | null;
   rating?: number | null;
   reviewCount?: number | null;
+  coordinateSource?: string | null;
+  coordinatePrecisionNote?: string | null;
   lastIngestedAt: string;
   lastVerifiedAt: string | null;
   confidenceScore: number; // 0 to 1

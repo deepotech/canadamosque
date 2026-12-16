@@ -1,0 +1,9 @@
+[
+  {
+    "canonicalId": "staging-lon-5",
+    "name": "Bosnian Canadian Islamic Centre",
+    "address": "41 Holborn Ave, London, ON N6J 2P9",
+    "publicationStatus": "REVIEW_REQUIRED",
+    "reason": "Blocked in Phase 23 (NO_MATCH_FOUND in ODA_ON_v1.csv; maps.london.ca timed out; StatCan NAR HTTP 403). Excluded from published.json."
+  }
+]

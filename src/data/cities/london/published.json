@@ -1,0 +1,230 @@
+[
+  {
+    "id": "mosque-lon-1",
+    "sourceIndex": 0,
+    "name": "London Muslim Mosque",
+    "slug": "london-muslim-mosque-london",
+    "address": {
+      "raw": "151 Oxford St W, London, ON",
+      "streetAddress": "151 Oxford St W",
+      "city": "London",
+      "province": "ON",
+      "postalCode": {
+        "raw": null,
+        "normalized": null
+      },
+      "country": "CA"
+    },
+    "coordinates": {
+      "latitude": 42.9908,
+      "longitude": -81.27015
+    },
+    "phone": null,
+    "website": "https://www.londonmosque.ca/",
+    "classification": "MOSQUE",
+    "classificationReason": "Verified mosque via official website (https://www.londonmosque.ca/) and Phase 23 audit (staging-lon-1).",
+    "openingHours": null,
+    "facilities": {
+      "wuduArea": null,
+      "womenPrayerSection": null,
+      "parkingAvailable": null,
+      "wheelchairAccessible": null,
+      "dailyPrayersHeld": null,
+      "notes": null
+    },
+    "qualityFlags": [
+      "MISSING_PHONE",
+      "MISSING_HOURS"
+    ],
+    "duplicateRelations": [],
+    "publicationStatus": "PUBLISHED",
+    "publicationReason": "Approved in Phases 23 and 24 (staging-lon-1) with official website verification and StatCan ODA_ON_v1 coordinates.",
+    "provenance": {
+      "sourceFile": "data/staging/phase-23-review/four-record-audit.json",
+      "sourceIndex": 0,
+      "sourceName": "official_verification",
+      "cid": null,
+      "placeId": null,
+      "rawCategoryName": "MOSQUE",
+      "rawCategories": [
+        "MOSQUE"
+      ],
+      "rating": null,
+      "reviewsCount": null,
+      "coordinateSource": "Statistics Canada ODA_ON_v1 (City of London)",
+      "coordinatePrecisionNote": "Municipal address / parcel point (not confirmed building entrance)",
+      "ingestedAt": "2026-12-16T00:00:00.000Z"
+    }
+  },
+  {
+    "id": "mosque-lon-2",
+    "sourceIndex": 1,
+    "name": "Islamic Centre of Southwest Ontario",
+    "slug": "islamic-centre-of-southwest-ontario-london",
+    "address": {
+      "raw": "951 Pond Mills Rd, London, ON",
+      "streetAddress": "951 Pond Mills Rd",
+      "city": "London",
+      "province": "ON",
+      "postalCode": {
+        "raw": null,
+        "normalized": null
+      },
+      "country": "CA"
+    },
+    "coordinates": {
+      "latitude": 42.93167,
+      "longitude": -81.19216
+    },
+    "phone": null,
+    "website": "https://islamiccentre.ca/",
+    "classification": "ISLAMIC_CENTER",
+    "classificationReason": "Verified Islamic centre via official website (https://islamiccentre.ca/) and Phase 23 audit (staging-lon-2).",
+    "openingHours": null,
+    "facilities": {
+      "wuduArea": null,
+      "womenPrayerSection": null,
+      "parkingAvailable": null,
+      "wheelchairAccessible": null,
+      "dailyPrayersHeld": null,
+      "notes": null
+    },
+    "qualityFlags": [
+      "MISSING_PHONE",
+      "MISSING_HOURS"
+    ],
+    "duplicateRelations": [],
+    "publicationStatus": "PUBLISHED",
+    "publicationReason": "Approved in Phases 23 and 24 (staging-lon-2) with official website verification and StatCan ODA_ON_v1 coordinates.",
+    "provenance": {
+      "sourceFile": "data/staging/phase-23-review/four-record-audit.json",
+      "sourceIndex": 1,
+      "sourceName": "official_verification",
+      "cid": null,
+      "placeId": null,
+      "rawCategoryName": "ISLAMIC_CENTER",
+      "rawCategories": [
+        "ISLAMIC_CENTER"
+      ],
+      "rating": null,
+      "reviewsCount": null,
+      "coordinateSource": "Statistics Canada ODA_ON_v1 (City of London)",
+      "coordinatePrecisionNote": "Municipal address / parcel point (not confirmed building entrance)",
+      "ingestedAt": "2026-12-16T00:00:00.000Z"
+    }
+  },
+  {
+    "id": "mosque-lon-3",
+    "sourceIndex": 2,
+    "name": "Hyatt Mosque and Center",
+    "slug": "hyatt-mosque-and-center-london",
+    "address": {
+      "raw": "282 Hamilton Rd, London, ON",
+      "streetAddress": "282 Hamilton Rd",
+      "city": "London",
+      "province": "ON",
+      "postalCode": {
+        "raw": null,
+        "normalized": null
+      },
+      "country": "CA"
+    },
+    "coordinates": {
+      "latitude": 42.98152,
+      "longitude": -81.22404
+    },
+    "phone": null,
+    "website": "https://www.hyattmosquecenter.com/",
+    "classification": "MOSQUE",
+    "classificationReason": "Verified mosque via official website (https://www.hyattmosquecenter.com/) and Phase 23 audit (staging-lon-3).",
+    "openingHours": null,
+    "facilities": {
+      "wuduArea": null,
+      "womenPrayerSection": null,
+      "parkingAvailable": null,
+      "wheelchairAccessible": null,
+      "dailyPrayersHeld": null,
+      "notes": null
+    },
+    "qualityFlags": [
+      "MISSING_PHONE",
+      "MISSING_HOURS"
+    ],
+    "duplicateRelations": [],
+    "publicationStatus": "PUBLISHED",
+    "publicationReason": "Approved in Phases 23 and 24 (staging-lon-3) with official website verification and StatCan ODA_ON_v1 coordinates.",
+    "provenance": {
+      "sourceFile": "data/staging/phase-23-review/four-record-audit.json",
+      "sourceIndex": 2,
+      "sourceName": "official_verification",
+      "cid": null,
+      "placeId": null,
+      "rawCategoryName": "MOSQUE",
+      "rawCategories": [
+        "MOSQUE"
+      ],
+      "rating": null,
+      "reviewsCount": null,
+      "coordinateSource": "Statistics Canada ODA_ON_v1 (City of London)",
+      "coordinatePrecisionNote": "Municipal address / parcel point (not confirmed building entrance)",
+      "ingestedAt": "2026-12-16T00:00:00.000Z"
+    }
+  },
+  {
+    "id": "mosque-lon-4",
+    "sourceIndex": 3,
+    "name": "Al-Mahdi Islamic Community Centre",
+    "slug": "al-mahdi-islamic-community-centre-london",
+    "address": {
+      "raw": "91 Meg Dr, London, ON",
+      "streetAddress": "91 Meg Dr",
+      "city": "London",
+      "province": "ON",
+      "postalCode": {
+        "raw": null,
+        "normalized": null
+      },
+      "country": "CA"
+    },
+    "coordinates": {
+      "latitude": 42.92137,
+      "longitude": -81.2315
+    },
+    "phone": null,
+    "website": "https://almahdicentre.org/contact-us/",
+    "classification": "ISLAMIC_CENTER",
+    "classificationReason": "Verified Islamic community centre via official website (https://almahdicentre.org/contact-us/) and Phase 23 audit (staging-lon-8).",
+    "openingHours": null,
+    "facilities": {
+      "wuduArea": null,
+      "womenPrayerSection": null,
+      "parkingAvailable": null,
+      "wheelchairAccessible": null,
+      "dailyPrayersHeld": null,
+      "notes": null
+    },
+    "qualityFlags": [
+      "MISSING_PHONE",
+      "MISSING_HOURS"
+    ],
+    "duplicateRelations": [],
+    "publicationStatus": "PUBLISHED",
+    "publicationReason": "Approved in Phases 23 and 24 (staging-lon-8) with official website verification and StatCan ODA_ON_v1 coordinates.",
+    "provenance": {
+      "sourceFile": "data/staging/phase-23-review/four-record-audit.json",
+      "sourceIndex": 3,
+      "sourceName": "official_verification",
+      "cid": null,
+      "placeId": null,
+      "rawCategoryName": "ISLAMIC_CENTER",
+      "rawCategories": [
+        "ISLAMIC_CENTER"
+      ],
+      "rating": null,
+      "reviewsCount": null,
+      "coordinateSource": "Statistics Canada ODA_ON_v1 (City of London)",
+      "coordinatePrecisionNote": "Municipal address / parcel point (not confirmed building entrance)",
+      "ingestedAt": "2026-12-16T00:00:00.000Z"
+    }
+  }
+]
