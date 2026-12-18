@@ -1,0 +1,23 @@
+[
+  {
+    "canonicalId": "staging-ham-8",
+    "name": "MAC Hamilton School",
+    "address": "360 Beach Rd, Hamilton, ON",
+    "publicationStatus": "EXCLUDED",
+    "reason": "EDUCATIONAL_ONLY (school; public daily prayer access not confirmed)."
+  },
+  {
+    "canonicalId": "staging-ham-9",
+    "name": "Hamilton Downtown Islamic School & Hifdh Center",
+    "address": "221 York Blvd, Hamilton, ON",
+    "publicationStatus": "EXCLUDED",
+    "reason": "EDUCATIONAL_ONLY (JK-8 school co-located at 221 York Blvd with staging-ham-3)."
+  },
+  {
+    "canonicalId": "staging-ham-10",
+    "name": "McMaster University MSA Prayer Space",
+    "address": "1280 Main St W, Hamilton, ON",
+    "publicationStatus": "EXCLUDED",
+    "reason": "PRIVATE_OR_RESTRICTED (McMaster University campus prayer space)."
+  }
+]

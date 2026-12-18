@@ -9,7 +9,7 @@ describe("Phase 3 Canonical Mosque Data & Repository Guarantees", () => {
 
   it("loads all 331 published canonical records across Canada", async () => {
     const list = await repo.list();
-    expect(list.length).toBe(335);
+    expect(list.length).toBe(342);
   });
 
   it("ensures all published records have valid, unique, lowercase slugs", async () => {
@@ -26,7 +26,7 @@ describe("Phase 3 Canonical Mosque Data & Repository Guarantees", () => {
       slugSet.add(m.slug);
     }
 
-    expect(slugSet.size).toBe(335);
+    expect(slugSet.size).toBe(342);
   });
 
   it("ensures all published records have valid Canadian coordinates", async () => {

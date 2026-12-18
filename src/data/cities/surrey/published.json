@@ -1,0 +1,173 @@
+[
+  {
+    "id": "mosque-sur-1",
+    "sourceIndex": 0,
+    "name": "Surrey Jami'a Mosque",
+    "slug": "surrey-jamia-mosque-surrey",
+    "address": {
+      "raw": "12407 72 Ave, Surrey, BC",
+      "streetAddress": "12407 72 Ave",
+      "city": "Surrey",
+      "province": "BC",
+      "postalCode": {
+        "raw": null,
+        "normalized": null
+      },
+      "country": "CA"
+    },
+    "coordinates": {
+      "latitude": 49.13410953102185,
+      "longitude": -122.8785761861221
+    },
+    "phone": null,
+    "website": "https://org.thebcma.com/surreydelta",
+    "classification": "MOSQUE",
+    "classificationReason": "Verified mosque via official website (https://org.thebcma.com/surreydelta) and Phase 42 audit (staging-sur-1).",
+    "openingHours": null,
+    "facilities": {
+      "wuduArea": null,
+      "womenPrayerSection": null,
+      "parkingAvailable": null,
+      "wheelchairAccessible": null,
+      "dailyPrayersHeld": null,
+      "notes": null
+    },
+    "qualityFlags": [
+      "MISSING_PHONE",
+      "MISSING_HOURS"
+    ],
+    "duplicateRelations": [],
+    "publicationStatus": "PUBLISHED",
+    "publicationReason": "Approved in Phase 42 (staging-sur-1) with official website verification and City of Surrey Open Data (Layer 138) coordinates.",
+    "provenance": {
+      "sourceFile": "PHASE_42_RECORD_LEVEL_EVIDENCE.md",
+      "sourceIndex": 0,
+      "sourceName": "official_verification",
+      "cid": null,
+      "placeId": null,
+      "rawCategoryName": "MOSQUE",
+      "rawCategories": [
+        "MOSQUE"
+      ],
+      "rating": null,
+      "reviewsCount": null,
+      "coordinateSource": "City of Surrey Open Data (Address Points, Layer 138)",
+      "coordinatePrecisionNote": "Municipal address / parcel point (not confirmed building entrance)",
+      "ingestedAt": "2026-12-17T00:00:00.000Z"
+    }
+  },
+  {
+    "id": "mosque-sur-2",
+    "sourceIndex": 1,
+    "name": "White Rock Muslim Association - Musallah",
+    "slug": "white-rock-muslim-association-musallah-surrey",
+    "address": {
+      "raw": "15515 24 Ave, Surrey, BC",
+      "streetAddress": "15515 24 Ave",
+      "city": "Surrey",
+      "province": "BC",
+      "postalCode": {
+        "raw": null,
+        "normalized": null
+      },
+      "country": "CA"
+    },
+    "coordinates": {
+      "latitude": 49.04577261983539,
+      "longitude": -122.79266135053852
+    },
+    "phone": null,
+    "website": "https://www.whiterockmuslims.com",
+    "classification": "MUSALLA",
+    "classificationReason": "Verified musalla via official website (https://www.whiterockmuslims.com) and Phase 42 audit (staging-sur-4).",
+    "openingHours": null,
+    "facilities": {
+      "wuduArea": null,
+      "womenPrayerSection": null,
+      "parkingAvailable": null,
+      "wheelchairAccessible": null,
+      "dailyPrayersHeld": null,
+      "notes": null
+    },
+    "qualityFlags": [
+      "MISSING_PHONE",
+      "MISSING_HOURS"
+    ],
+    "duplicateRelations": [],
+    "publicationStatus": "PUBLISHED",
+    "publicationReason": "Approved in Phase 42 (staging-sur-4) with official website verification and City of Surrey Open Data (Layer 138) coordinates.",
+    "provenance": {
+      "sourceFile": "PHASE_42_RECORD_LEVEL_EVIDENCE.md",
+      "sourceIndex": 1,
+      "sourceName": "official_verification",
+      "cid": null,
+      "placeId": null,
+      "rawCategoryName": "MUSALLA",
+      "rawCategories": [
+        "MUSALLA"
+      ],
+      "rating": null,
+      "reviewsCount": null,
+      "coordinateSource": "City of Surrey Open Data (Address Points, Layer 138)",
+      "coordinatePrecisionNote": "Municipal address / parcel point (not confirmed building entrance)",
+      "ingestedAt": "2026-12-17T00:00:00.000Z"
+    }
+  },
+  {
+    "id": "mosque-sur-3",
+    "sourceIndex": 2,
+    "name": "Abu Bakr Islamic Centre",
+    "slug": "abu-bakr-islamic-centre-surrey",
+    "address": {
+      "raw": "7375 144 St, Surrey, BC",
+      "streetAddress": "7375 144 St",
+      "city": "Surrey",
+      "province": "BC",
+      "postalCode": {
+        "raw": null,
+        "normalized": null
+      },
+      "country": "CA"
+    },
+    "coordinates": {
+      "latitude": 49.13688579055754,
+      "longitude": -122.82359822311756
+    },
+    "phone": null,
+    "website": "http://www.abubakr.ca/",
+    "classification": "ISLAMIC_CENTER",
+    "classificationReason": "Verified Islamic centre via official website (http://www.abubakr.ca/) and Phase 42 audit (staging-sur-8).",
+    "openingHours": null,
+    "facilities": {
+      "wuduArea": null,
+      "womenPrayerSection": null,
+      "parkingAvailable": null,
+      "wheelchairAccessible": null,
+      "dailyPrayersHeld": null,
+      "notes": null
+    },
+    "qualityFlags": [
+      "MISSING_PHONE",
+      "MISSING_HOURS"
+    ],
+    "duplicateRelations": [],
+    "publicationStatus": "PUBLISHED",
+    "publicationReason": "Approved in Phase 42 (staging-sur-8) with official website verification and City of Surrey Open Data (Layer 138) coordinates.",
+    "provenance": {
+      "sourceFile": "PHASE_42_RECORD_LEVEL_EVIDENCE.md",
+      "sourceIndex": 2,
+      "sourceName": "official_verification",
+      "cid": null,
+      "placeId": null,
+      "rawCategoryName": "ISLAMIC_CENTER",
+      "rawCategories": [
+        "ISLAMIC_CENTER"
+      ],
+      "rating": null,
+      "reviewsCount": null,
+      "coordinateSource": "City of Surrey Open Data (Address Points, Layer 138)",
+      "coordinatePrecisionNote": "Municipal address / parcel point (not confirmed building entrance)",
+      "ingestedAt": "2026-12-17T00:00:00.000Z"
+    }
+  }
+]

@@ -118,6 +118,22 @@ const CITY_DESCRIPTIONS: Record<
     localAreasLabel: "London, ON Coverage",
     localAreas: ["London"],
   },
+  surrey: {
+    intro: (count) =>
+      `Surrey's Muslim community is served by ${count} verified mosques, musallas, and Islamic centers in Metro Vancouver. Each listing reflects verified official institution details and municipal address coordinates.`,
+    subtext:
+      "View verified street addresses, municipal address coordinates, and daily solar prayer times calculated for Surrey, British Columbia. Unverified schedules or facilities are omitted rather than assumed.",
+    localAreasLabel: "Surrey, BC Coverage",
+    localAreas: ["Surrey"],
+  },
+  hamilton: {
+    intro: (count) =>
+      `Hamilton's Muslim community is served by ${count} verified mosques across Hamilton, Ontario. Each listing reflects verified official institution details and municipal address coordinates.`,
+    subtext:
+      "View verified street addresses, municipal address coordinates, and daily solar prayer times calculated for Hamilton, Ontario. Unverified schedules or facilities are omitted rather than assumed.",
+    localAreasLabel: "Hamilton, ON Coverage",
+    localAreas: ["Hamilton"],
+  },
 };
 
 export function generateStaticParams() {
@@ -466,23 +482,52 @@ export default async function CityLandingPage({ params }: CityPageProps) {
         </section>
 
         {/* Coordinate Provenance & Attribution Notice (when ODA/municipal coordinates are used) */}
-        {mosques.some((m) => Boolean(m.sourceMetadata.coordinateSource)) && (
-          <section
-            aria-label="Coordinate Source and Open Data Attribution"
-            className="mb-8 rounded-xl border border-stone-200 bg-stone-50 p-5 text-xs text-stone-600 space-y-1.5"
-          >
-            <p className="font-semibold text-stone-800">
-              Coordinate Provenance &amp; Open Data Attribution
-            </p>
-            <p>
-              Map coordinates for {config.name} represent municipal address / parcel points from{" "}
-              <span className="font-medium text-stone-800">Statistics Canada ODA_ON_v1</span>, not
-              confirmed building entrances.
-            </p>
-            <p>Contains information licensed under the Open Government Licence – Canada.</p>
-            <p>Contains information sourced from the open data portal of the City of London.</p>
-          </section>
-        )}
+        {(() => {
+          const coordSources = Array.from(
+            new Set(
+              mosques
+                .map((m) => m.sourceMetadata.coordinateSource)
+                .filter((s): s is string => Boolean(s))
+            )
+          );
+          if (coordSources.length === 0) return null;
+          const primarySource = coordSources[0];
+          const isSurrey = primarySource.includes("Surrey");
+          const isHamilton = primarySource.includes("Hamilton");
+          const isLondon = primarySource.includes("London");
+
+          return (
+            <section
+              aria-label="Coordinate Source and Open Data Attribution"
+              className="mb-8 rounded-xl border border-stone-200 bg-stone-50 p-5 text-xs text-stone-600 space-y-1.5"
+            >
+              <p className="font-semibold text-stone-800">
+                Coordinate Provenance &amp; Open Data Attribution
+              </p>
+              <p>
+                Map coordinates for {config.name} represent municipal address / parcel points from{" "}
+                <span className="font-medium text-stone-800">{primarySource}</span>, not confirmed
+                building entrances.
+              </p>
+              {isSurrey ? (
+                <p>Contains information licensed under the Open Government License – City of Surrey.</p>
+              ) : (
+                <>
+                  <p>Contains information licensed under the Open Government Licence – Canada.</p>
+                  {isHamilton && (
+                    <p>
+                      Contains public sector Data made available under the City of Hamilton’s Open
+                      Data Licence.
+                    </p>
+                  )}
+                  {isLondon && (
+                    <p>Contains information sourced from the open data portal of the City of London.</p>
+                  )}
+                </>
+              )}
+            </section>
+          );
+        })()}
 
         {/* Related / Sibling Canadian Cities */}
         {relatedCities.length > 0 && (

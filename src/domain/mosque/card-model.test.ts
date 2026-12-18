@@ -68,10 +68,10 @@ describe("MosqueCardItem Model & Transformation", () => {
 
   it("preserves exact representation of all 331 published mosque records", async () => {
     const mosques = await repo.list();
-    expect(mosques.length).toBe(335);
+    expect(mosques.length).toBe(342);
 
     const cardItems = mosques.map(toMosqueCardItem);
-    expect(cardItems.length).toBe(335);
+    expect(cardItems.length).toBe(342);
 
     // Verify all slugs and names match 1:1
     for (let i = 0; i < mosques.length; i++) {

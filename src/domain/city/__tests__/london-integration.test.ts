@@ -56,13 +56,13 @@ describe("Phase 25 — Controlled London Four-Record Integration", () => {
     expect(londonMosques.find((m) => m.address.toLowerCase().includes("holborn"))).toBeUndefined();
   });
 
-  it("3. ensures all 335 IDs and slugs are globally unique", async () => {
+  it("3. ensures all 342 IDs and slugs are globally unique", async () => {
     const all = await repo.list();
-    expect(all).toHaveLength(335);
+    expect(all).toHaveLength(342);
     const ids = new Set(all.map((m) => m.id));
     const slugs = new Set(all.map((m) => m.slug));
-    expect(ids.size).toBe(335);
-    expect(slugs.size).toBe(335);
+    expect(ids.size).toBe(342);
+    expect(slugs.size).toBe(342);
   });
 
   it("4. keeps all existing 331 published records unchanged across the 9 existing cities", async () => {
@@ -157,9 +157,11 @@ describe("Phase 25 — Controlled London Four-Record Integration", () => {
 
   it("10. keeps existing Google Places provenance backward-compatible for the 331 existing records", async () => {
     const all = await repo.list();
-    const nonLondon = all.filter((m) => m.city.toLowerCase() !== "london");
-    expect(nonLondon).toHaveLength(331);
-    for (const m of nonLondon) {
+    const googlePlacesCities = all.filter(
+      (m) => !["london", "surrey", "hamilton"].includes(m.city.toLowerCase())
+    );
+    expect(googlePlacesCities).toHaveLength(331);
+    for (const m of googlePlacesCities) {
       expect(m.sourceMetadata.sourceName).toBe("google_places");
     }
   });

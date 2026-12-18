@@ -212,6 +212,16 @@ const CITY_METADATA_DEFINITIONS: Record<
     description: (name, _prov, full, count) =>
       `Find ${count} verified mosques and Islamic centers in ${name}, ${full}. View verified addresses, municipal map coordinates, and calculated daily prayer times.`,
   },
+  surrey: {
+    title: (name, prov, count) => `Mosques in ${name}, ${prov} (${count} Locations)`,
+    description: (name, _prov, full, count) =>
+      `Find ${count} verified mosques, musallas, and Islamic centers in ${name}, ${full}. View verified addresses, municipal map coordinates, and calculated Pacific Time prayer times.`,
+  },
+  hamilton: {
+    title: (name, prov, count) => `Mosques in ${name}, ${prov} (${count} Locations)`,
+    description: (name, _prov, full, count) =>
+      `Find ${count} verified mosques in ${name}, ${full}. View verified addresses, municipal map coordinates, and calculated daily prayer times.`,
+  },
 };
 
 /**

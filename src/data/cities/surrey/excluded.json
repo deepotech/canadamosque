@@ -1,0 +1,37 @@
+[
+  {
+    "canonicalId": "staging-sur-3",
+    "name": "Guildford Islamic Cultural Center",
+    "address": "14888 104 Ave, Surrey, BC",
+    "publicationStatus": "EXCLUDED",
+    "reason": "FUTURE_OR_NOT_OPERATIONAL per official site (giccmasjid.org)."
+  },
+  {
+    "canonicalId": "staging-sur-7",
+    "name": "Al-Mustafa Academy",
+    "address": "5441 125A St, Surrey, BC",
+    "publicationStatus": "EXCLUDED",
+    "reason": "EDUCATIONAL_ONLY (K-9 school; public daily prayer access not separately confirmed)."
+  },
+  {
+    "canonicalId": "staging-sur-10",
+    "name": "Surrey Muslim School",
+    "address": "7475 135 St, Surrey, BC",
+    "publicationStatus": "EXCLUDED",
+    "reason": "EDUCATIONAL_ONLY (independent school; public daily prayer access not separately confirmed)."
+  },
+  {
+    "canonicalId": "staging-sur-11",
+    "name": "Kwantlen Polytechnic University Multi-Faith Centre (Surrey)",
+    "address": "12666 72 Ave, Surrey, BC",
+    "publicationStatus": "EXCLUDED",
+    "reason": "PRIVATE_OR_RESTRICTED (KPU campus multi-faith room for students/staff)."
+  },
+  {
+    "canonicalId": "staging-sur-12",
+    "name": "Simon Fraser University Surrey Multifaith Spaces",
+    "address": "13450 102 Ave, Surrey, BC",
+    "publicationStatus": "EXCLUDED",
+    "reason": "PRIVATE_OR_RESTRICTED (SFU Surrey campus multi-faith spaces for students/staff)."
+  }
+]

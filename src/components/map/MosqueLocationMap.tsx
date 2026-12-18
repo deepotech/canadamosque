@@ -103,8 +103,22 @@ export function MosqueLocationMap({
       {coordinateSource && (
         <div className="px-4 py-2 bg-stone-50/70 border-t border-stone-100 text-[10px] text-stone-500 space-y-0.5">
           <p>Coordinate source: {coordinateSource}</p>
-          <p>Contains information licensed under the Open Government Licence – Canada.</p>
-          <p>Contains information sourced from the open data portal of the City of London.</p>
+          {coordinateSource.includes("Surrey") ? (
+            <p>Contains information licensed under the Open Government License – City of Surrey.</p>
+          ) : (
+            <>
+              <p>Contains information licensed under the Open Government Licence – Canada.</p>
+              {coordinateSource.includes("Hamilton") && (
+                <p>
+                  Contains public sector Data made available under the City of Hamilton’s Open Data
+                  Licence.
+                </p>
+              )}
+              {coordinateSource.includes("London") && (
+                <p>Contains information sourced from the open data portal of the City of London.</p>
+              )}
+            </>
+          )}
         </div>
       )}
     </div>

@@ -1,0 +1,44 @@
+[
+  {
+    "canonicalId": "staging-sur-2",
+    "name": "Masjid Ur-Rahmah (BCMA Surrey East)",
+    "address": "13585 62 Ave, Surrey, BC",
+    "publicationStatus": "REVIEW_REQUIRED",
+    "reason": "Official BCMA locations.aspx did not expose street address in static HTML; OSM coordinates quarantined."
+  },
+  {
+    "canonicalId": "staging-sur-5",
+    "name": "Masjid al-Huda",
+    "address": "14136 Grosvenor Rd, Surrey, BC",
+    "publicationStatus": "REVIEW_REQUIRED",
+    "reason": "OSM-only listing; no standalone official website confirming operation and address."
+  },
+  {
+    "canonicalId": "staging-sur-6",
+    "name": "Masjid Al Mukaromah",
+    "address": "13578 Holland Commons, Surrey, BC",
+    "publicationStatus": "REVIEW_REQUIRED",
+    "reason": "OSM-only listing; no standalone official website confirming operation and address."
+  },
+  {
+    "canonicalId": "staging-sur-9",
+    "name": "Faizan-e-Madina Islamic Center",
+    "address": "7062 134 St, Surrey, BC",
+    "publicationStatus": "REVIEW_REQUIRED",
+    "reason": "Address not confirmed on dawateislamicanada.net; OSM coordinates quarantined."
+  },
+  {
+    "canonicalId": "staging-sur-13",
+    "name": "Unnamed Muslim Place of Worship (13526 98A Ave)",
+    "address": "13526 98A Ave, Surrey, BC",
+    "publicationStatus": "REVIEW_REQUIRED",
+    "reason": "Unnamed OSM way/390955636; no official source."
+  },
+  {
+    "canonicalId": "staging-sur-14",
+    "name": "Fraser Valley Jamatkhanna",
+    "address": "15177 68 Ave, Surrey, BC",
+    "publicationStatus": "REVIEW_REQUIRED",
+    "reason": "Official site returned HTTP 403 Cloudflare challenge; not bypassed."
+  }
+]

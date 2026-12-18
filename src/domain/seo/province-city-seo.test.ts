@@ -72,6 +72,16 @@ describe("Canadian Geographic SEO Architecture & Parity", () => {
           expect(isCityEligibleForSeo(mosques.length)).toBe(false);
           continue;
         }
+        if (citySlug === "surrey") {
+          expect(mosques.length).toBe(3);
+          expect(isCityEligibleForSeo(mosques.length)).toBe(false);
+          continue;
+        }
+        if (citySlug === "hamilton") {
+          expect(mosques.length).toBe(4);
+          expect(isCityEligibleForSeo(mosques.length)).toBe(false);
+          continue;
+        }
         expect(
           mosques.length,
           `City ${citySlug} must have at least 5 mosques for standalone SEO landing page`
@@ -141,8 +151,8 @@ describe("Canadian Geographic SEO Architecture & Parity", () => {
         descriptions.add(desc);
       }
 
-      expect(titles.size).toBe(10);
-      expect(descriptions.size).toBe(10);
+      expect(titles.size).toBe(12);
+      expect(descriptions.size).toBe(12);
     });
 
     it("generates valid metadata for provinces hub page", () => {
@@ -253,7 +263,7 @@ describe("Canadian Geographic SEO Architecture & Parity", () => {
   describe("Sitemap Integrity & Exclusion Filtering", () => {
     it("generates 100% HTTPS URLs with canonical domain and no duplicates", async () => {
       const entries = await sitemap();
-      expect(entries.length).toBe(370);
+      expect(entries.length).toBe(379);
 
       const urlSet = new Set<string>();
       for (const entry of entries) {
@@ -273,7 +283,7 @@ describe("Canadian Geographic SEO Architecture & Parity", () => {
       }
 
       for (const c of SUPPORTED_CITY_SLUGS) {
-        if (c === "london") {
+        if (c === "london" || c === "surrey" || c === "hamilton") {
           expect(urls.has(`${siteConfig.url}/cities/${c}`)).toBe(false);
         } else {
           expect(urls.has(`${siteConfig.url}/cities/${c}`)).toBe(true);
@@ -317,7 +327,7 @@ describe("Canadian Geographic SEO Architecture & Parity", () => {
       const publishedSlugs = new Set(allPublished.map((m) => m.slug));
 
       const mosqueUrls = urls.filter((u) => u.includes("/mosque/"));
-      expect(mosqueUrls.length).toBe(335);
+      expect(mosqueUrls.length).toBe(342);
 
       for (const url of mosqueUrls) {
         const slug = url.split("/mosque/")[1];

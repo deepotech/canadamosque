@@ -29,7 +29,7 @@ describe("Phase 7: Multi-City Ingestion & Classification Pipeline", () => {
       "winnipeg",
     ];
 
-    expect(Object.keys(SUPPORTED_CITIES)).toHaveLength(10);
+    expect(Object.keys(SUPPORTED_CITIES)).toHaveLength(12);
     for (const c of requiredCities) {
       const cfg = getCityConfig(c);
       expect(cfg).toBeDefined();

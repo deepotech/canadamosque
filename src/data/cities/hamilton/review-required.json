@@ -1,0 +1,23 @@
+[
+  {
+    "canonicalId": "staging-ham-4",
+    "name": "Ibrahim Jame Mosque",
+    "address": "1414 King St E, Hamilton, ON",
+    "publicationStatus": "REVIEW_REQUIRED",
+    "reason": "Official site returned HTTP 429 Vercel Security Checkpoint; OSM coordinates quarantined."
+  },
+  {
+    "canonicalId": "staging-ham-6",
+    "name": "Bosnian Islamic Centre of Hamilton",
+    "address": "Hamilton, ON",
+    "publicationStatus": "REVIEW_REQUIRED",
+    "reason": "Official URL fetch failed; missing verified street address."
+  },
+  {
+    "canonicalId": "staging-ham-7",
+    "name": "Sayyidah Aminah Islamic Centre Ancaster",
+    "address": "Ancaster, Hamilton, ON",
+    "publicationStatus": "REVIEW_REQUIRED",
+    "reason": "Official site timed out; missing verified street address."
+  }
+]
