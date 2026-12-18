@@ -9,65 +9,73 @@ import { generateFaqJsonLd, FaqItem } from "@/domain/seo/schema";
 import { siteConfig } from "@/config/site";
 import { CanonicalMosqueRepository } from "@/domain/mosque/canonical-repository";
 import { CANADIAN_CITIES } from "@/domain/city/city-config";
+import { getPublishedSiteStats, getPublishedSiteStatsSync } from "@/domain/city/site-stats";
 import { filterMosquesByArea } from "@/domain/geo/area-slugs";
 import { getAllProvinces } from "@/domain/seo/province-city-seo";
 
+const initialStats = getPublishedSiteStatsSync();
+
 export const metadata: Metadata = constructMetadata({
   title: "Find a Mosque Near Me in Canada",
-  description:
-    "Find verified mosques, masjids, and prayer spaces near you across Canada. Browse 331 locations by city with addresses, facilities, and driving directions.",
+  description: `Find published mosques, masjids, and prayer spaces near you across Canada. Browse ${initialStats.mosqueCount} published listings across ${initialStats.cityCount} cities with addresses, facilities, and driving directions.`,
   canonicalPath: "/",
 });
 
-const homepageJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": `${siteConfig.url}/#webpage`,
-  url: siteConfig.url,
-  name: "Find a Mosque Near Me in Canada | Canada Mosque Near Me",
-  description:
-    "Find verified mosques, masjids, and prayer spaces near you across Canada. Browse 331 locations by city with addresses, facilities, and driving directions.",
-  isPartOf: { "@id": `${siteConfig.url}/#website` },
-};
+function buildHomepageJsonLd(mosqueCount: number) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${siteConfig.url}/#webpage`,
+    url: siteConfig.url,
+    name: "Find a Mosque Near Me in Canada | Canada Mosque Near Me",
+    description: `Find published mosques, masjids, and prayer spaces near you across Canada. Browse ${mosqueCount} published listings by city with addresses, facilities, and driving directions.`,
+    isPartOf: { "@id": `${siteConfig.url}/#website` },
+  };
+}
 
-const HOMEPAGE_FAQS: FaqItem[] = [
+function buildHomepageFaqs(cityCount: number, mosqueCount: number, cityNames: string[]): FaqItem[] {
+  const cityListText =
+    cityNames.length > 1
+      ? `${cityNames.slice(0, -1).join(", ")}, and ${cityNames[cityNames.length - 1]}`
+      : cityNames.join(", ");
 
-
-  {
-    question: "How do I find a mosque near me in Canada?",
-    answer:
-      "Click the 'Find Mosques Near Me' button to let your browser calculate distances to the nearest Canadian mosques using your device location. All calculations happen entirely on your device, and your coordinates are never sent to or stored on our servers.",
-  },
-  {
-    question: "Which Canadian cities are currently covered?",
-    answer:
-      "Canada Mosque Near Me covers 9 major metropolitan regions: Toronto, Montreal, Calgary, Edmonton, Ottawa, Mississauga, Winnipeg, Brampton, and Vancouver, comprising 331 cataloged mosques, Islamic centers, and musallas.",
-  },
-  {
-    question: "Does this site store or track my location?",
-    answer:
-      "No. We prioritize your privacy. Geolocation coordinates are processed client-side in your web browser via the Haversine formula to sort nearby locations. Coordinates are never logged, stored in databases, saved in cookies, or sent over network requests.",
-  },
-  {
-    question: "Are daily prayer times calculated or provided by mosques?",
-    answer:
-      "Daily prayer times on our platform are astronomically calculated solar times using the ISNA calculation method, specifically tuned for Canadian latitudes and daylight saving shifts. These represent the canonical prayer windows rather than specific congregational Iqamah times.",
-  },
-  {
-    question: "How are Friday Jummah prayer schedules verified?",
-    answer:
-      "Jummah prayer schedules are strictly published only when directly corroborated with venue announcements or mosque administrations. We uphold a zero-fabrication standard: unverified times are clearly acknowledged rather than estimated.",
-  },
-  {
-    question: "Can I browse mosques by city without enabling location services?",
-    answer:
-      "Yes. You can explore complete directories for any supported city directly through our city directory links, where you can filter by facilities, parking, wheelchair accessibility, and place type.",
-  },
-];
+  return [
+    {
+      question: "How do I find a mosque near me in Canada?",
+      answer:
+        "Click the 'Find Mosques Near Me' button to let your browser calculate distances to the nearest Canadian mosques using your device location. All calculations happen entirely on your device, and your coordinates are never sent to or stored on our servers.",
+    },
+    {
+      question: "Which Canadian cities are currently covered?",
+      answer: `Canada Mosque Near Me covers ${cityCount} Canadian cities: ${cityListText}, comprising ${mosqueCount} cataloged mosques, Islamic centers, and musallas.`,
+    },
+    {
+      question: "Does this site store or track my location?",
+      answer:
+        "No. We prioritize your privacy. Geolocation coordinates are processed client-side in your web browser via the Haversine formula to sort nearby locations. Coordinates are never logged, stored in databases, saved in cookies, or sent over network requests.",
+    },
+    {
+      question: "Are daily prayer times calculated or provided by mosques?",
+      answer:
+        "Daily prayer times on our platform are astronomically calculated solar times using the ISNA calculation method, specifically tuned for Canadian latitudes and daylight saving shifts. These represent the canonical prayer windows rather than specific congregational Iqamah times.",
+    },
+    {
+      question: "How are Friday Jummah prayer schedules verified?",
+      answer:
+        "Jummah prayer schedules are strictly published only when directly corroborated with venue announcements or mosque administrations. We uphold a zero-fabrication standard: unverified times are clearly acknowledged rather than estimated.",
+    },
+    {
+      question: "Can I browse mosques by city without enabling location services?",
+      answer:
+        "Yes. You can explore complete directories for any supported city directly through our city directory links, where you can filter by facilities, parking, wheelchair accessibility, and place type.",
+    },
+  ];
+}
 
 export default async function HomePage() {
   const repo = new CanonicalMosqueRepository();
   const allMosques = await repo.list();
+  const { cityCount, mosqueCount, cityNames } = await getPublishedSiteStats(repo);
 
   const provinces = getAllProvinces();
   const provinceCounts: Record<string, number> = {};
@@ -88,7 +96,9 @@ export default async function HomePage() {
     };
   });
 
-  const faqJsonLd = generateFaqJsonLd(HOMEPAGE_FAQS);
+  const homepageJsonLd = buildHomepageJsonLd(mosqueCount);
+  const homepageFaqs = buildHomepageFaqs(cityCount, mosqueCount, cityNames);
+  const faqJsonLd = generateFaqJsonLd(homepageFaqs);
 
   return (
     <>
@@ -113,7 +123,7 @@ export default async function HomePage() {
                   🇨🇦 Canada Mosque Discovery Utility
                 </Badge>
                 <Badge variant="secondary" className="text-xs">
-                  9 Metropolises · {allMosques.length} Mosques Listed
+                  {cityCount} Cities · {mosqueCount} Mosques Listed
                 </Badge>
               </div>
 
@@ -148,16 +158,16 @@ export default async function HomePage() {
               </div>
 
               {/* Quick Jump Pills */}
-              <div className="mt-10 pt-6 border-t border-stone-200/60 max-w-xl mx-auto">
+              <div className="mt-10 pt-6 border-t border-stone-200/60 max-w-2xl mx-auto">
                 <p className="text-xs font-medium text-stone-500 mb-3 uppercase tracking-wider">
-                  Jump to Canadian Metropolises
+                  Jump to Supported Canadian Cities
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-2">
                   {cityCardData.map((c) => (
                     <Link
                       key={c.slug}
                       href={c.mosqueRoute}
-                      className="rounded-lg border border-stone-200 bg-white px-3 py-1 text-xs font-medium text-stone-700 shadow-2xs hover:border-emerald-600 hover:text-emerald-800 transition"
+                      className="min-h-[44px] inline-flex items-center rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-medium text-stone-700 shadow-2xs hover:border-emerald-600 hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 transition"
                     >
                       {c.name}, {c.province}
                     </Link>
@@ -208,7 +218,7 @@ export default async function HomePage() {
                     <span>🏙️</span> City &amp; Area Directories
                   </h3>
                   <p>
-                    Browse comprehensive directories for nine major Canadian metropolitan regions. Search by neighborhood or municipality, filter by venue classification, and find local community prayer spaces.
+                    Browse comprehensive directories for {cityCount} Canadian cities. Search by neighborhood or municipality, filter by venue classification, and find local community prayer spaces.
                   </p>
                 </div>
 
@@ -261,7 +271,7 @@ export default async function HomePage() {
                       </Link>
                     </h3>
                     <p className="mt-1.5 text-xs text-stone-500 line-clamp-2 leading-relaxed">
-                      Explore verified mosques, Islamic centers, musallas, and prayer timings in {city.name}, {city.province}.
+                      Explore published mosques, Islamic centers, musallas, and prayer timings in {city.name}, {city.province}.
                     </p>
                   </div>
 
@@ -314,7 +324,7 @@ export default async function HomePage() {
                 Explore Mosques by Province
               </h2>
               <p className="mt-2 text-sm text-stone-600">
-                Verified community directories organized by Canadian province, featuring local prayer schedules and directions.
+                Published community directories organized by Canadian province, featuring local prayer schedules and directions.
               </p>
             </div>
 
@@ -564,7 +574,7 @@ export default async function HomePage() {
               </div>
 
               <div className="divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-stone-50/30">
-                {HOMEPAGE_FAQS.map((faq, index) => (
+                {homepageFaqs.map((faq, index) => (
                   <div key={index} className="p-6">
                     <h3 className="text-base font-semibold text-stone-900 mb-2">
                       {faq.question}

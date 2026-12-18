@@ -6,6 +6,11 @@ import { Coordinates, isWithinCanadaBounds } from "@/domain/geo/coordinates";
 import { calculateHaversineDistanceKm } from "@/domain/geo/distance";
 import { MosqueCard } from "./MosqueCard";
 import { CLASSIFICATION_DISPLAY_NAMES } from "@/domain/mosque/classification-display";
+import {
+  deduplicateCityDisplayNames,
+  matchesMosqueSearchQuery,
+  normalizeSearchText,
+} from "@/domain/geo/text-normalize";
 
 interface MosqueFinderProps {
   initialMosques: Mosque[];
@@ -87,19 +92,19 @@ export function MosqueFinder({
     setLocationError(null);
   };
 
+  const deduplicatedCities = useMemo(
+    () => deduplicateCityDisplayNames(availableCities),
+    [availableCities]
+  );
+
   // Filter and sort mosques
   const filteredAndSortedMosques = useMemo(() => {
     let result = [...initialMosques];
 
-    // Filter by search query (name or address)
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
-      result = result.filter(
-        (m) =>
-          m.name.toLowerCase().includes(q) ||
-          m.address.toLowerCase().includes(q) ||
-          m.city.toLowerCase().includes(q)
-      );
+    // Filter by search query (accent-insensitive, case-insensitive name, address, city, or parent metro city)
+    const normalizedQuery = normalizeSearchText(searchQuery);
+    if (normalizedQuery) {
+      result = result.filter((m) => matchesMosqueSearchQuery(m, normalizedQuery));
     }
 
     // Filter by classification
@@ -107,10 +112,11 @@ export function MosqueFinder({
       result = result.filter((m) => m.classification === selectedClassification);
     }
 
-    // Filter by city
+    // Filter by city (accent-insensitive)
     if (selectedCity !== "ALL") {
+      const normalizedSelectedCity = normalizeSearchText(selectedCity);
       result = result.filter(
-        (m) => m.city.toLowerCase() === selectedCity.toLowerCase()
+        (m) => normalizeSearchText(m.city) === normalizedSelectedCity
       );
     }
 
@@ -125,8 +131,8 @@ export function MosqueFinder({
       return withDistance;
     }
 
-    // Default alphabetical sort
-    result.sort((a, b) => a.name.localeCompare(b.name));
+    // Deterministic alphabetical sort across server and client
+    result.sort((a, b) => a.name.localeCompare(b.name, "en-CA"));
     return result.map((m) => ({ mosque: m, distanceKm: null }));
   }, [
     initialMosques,
@@ -231,7 +237,7 @@ export function MosqueFinder({
               aria-label="Filter by municipality"
             >
               <option value="ALL">All Locations</option>
-              {availableCities.map((city) => (
+              {deduplicatedCities.map((city) => (
                 <option key={city} value={city}>
                   {city}
                 </option>
@@ -307,7 +313,8 @@ export function MosqueFinder({
             <button
               type="button"
               onClick={() => setMapMode("list")}
-              className={`px-2.5 py-1 rounded text-xs font-medium ${
+              aria-pressed={mapMode === "list"}
+              className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-3.5 py-2 rounded text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
                 mapMode === "list" ? "bg-white text-stone-900 shadow-sm" : "text-stone-600"
               }`}
             >
@@ -316,7 +323,8 @@ export function MosqueFinder({
             <button
               type="button"
               onClick={() => setMapMode("map")}
-              className={`px-2.5 py-1 rounded text-xs font-medium ${
+              aria-pressed={mapMode === "map"}
+              className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-3.5 py-2 rounded text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
                 mapMode === "map" ? "bg-white text-stone-900 shadow-sm" : "text-stone-600"
               }`}
             >

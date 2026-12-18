@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Mosque } from "@/domain/mosque/types";
 import { MosqueCardItem } from "@/domain/mosque/card-model";
@@ -23,13 +25,26 @@ export function MosqueCard({
   hasVerifiedIqamah = false,
   hasVerifiedJummah = false,
 }: MosqueCardProps) {
-  const openStatus =
-    "isOpen" in mosque && mosque.isOpen !== undefined
-      ? { isOpen: mosque.isOpen }
-      : getFacilityOpenStatus(
-          "openingHours" in mosque ? mosque.openingHours : null,
-          "timezone" in mosque ? mosque.timezone : "America/Toronto"
-        );
+  const hasPrecomputedStatus = "isOpen" in mosque && mosque.isOpen !== undefined;
+  const hasOpeningHours =
+    "openingHours" in mosque &&
+    mosque.openingHours !== null &&
+    Array.isArray(mosque.openingHours.days) &&
+    mosque.openingHours.days.length > 0;
+  const [clientIsOpen, setClientIsOpen] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    if (hasPrecomputedStatus || !hasOpeningHours) return;
+    const result = getFacilityOpenStatus(
+      mosque.openingHours,
+      "timezone" in mosque ? mosque.timezone : "America/Toronto"
+    );
+    setClientIsOpen(result.isOpen);
+  }, [hasPrecomputedStatus, hasOpeningHours, mosque]);
+
+  const openStatus = hasPrecomputedStatus
+    ? { isOpen: mosque.isOpen }
+    : { isOpen: clientIsOpen };
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mosque.coordinates.latitude},${mosque.coordinates.longitude}`;
 
   return (
@@ -51,7 +66,7 @@ export function MosqueCard({
         )}
 
         {/* Facility open/closed status badge based solely on canonical hours */}
-        {openStatus.isOpen !== null && (
+        {openStatus.isOpen !== null ? (
           <span
             className={`inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full ${
               openStatus.isOpen
@@ -61,6 +76,13 @@ export function MosqueCard({
           >
             {openStatus.isOpen ? "● Open now" : "○ Closed"}
           </span>
+        ) : (
+          !hasPrecomputedStatus &&
+          hasOpeningHours && (
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">
+              ○ Checking hours
+            </span>
+          )
         )}
 
         {/* Schedule indicators ONLY when verified */}
