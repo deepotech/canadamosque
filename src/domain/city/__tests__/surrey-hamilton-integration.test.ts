@@ -43,9 +43,9 @@ describe("Phase 43 — Surrey & Hamilton Integration", () => {
     expect(hamilton.map((m) => m.slug).sort()).toEqual([...APPROVED_HAMILTON_SLUGS].sort());
 
     const all = await repo.list();
-    expect(all).toHaveLength(342);
-    expect(new Set(all.map((m) => m.id)).size).toBe(342);
-    expect(new Set(all.map((m) => m.slug)).size).toBe(342);
+    expect(all).toHaveLength(345);
+    expect(new Set(all.map((m) => m.id)).size).toBe(345);
+    expect(new Set(all.map((m) => m.slug)).size).toBe(345);
   });
 
   it("2. excludes educational, restricted, future, and unverified records from published datasets", async () => {

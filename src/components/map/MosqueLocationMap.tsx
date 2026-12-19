@@ -117,6 +117,12 @@ export function MosqueLocationMap({
               {coordinateSource.includes("London") && (
                 <p>Contains information sourced from the open data portal of the City of London.</p>
               )}
+              {coordinateSource.includes("Kitchener") && (
+                <p>
+                  Contains information licensed under the Open Government Licence - The Corporation
+                  of the City of Kitchener.
+                </p>
+              )}
             </>
           )}
         </div>

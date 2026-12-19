@@ -222,6 +222,11 @@ const CITY_METADATA_DEFINITIONS: Record<
     description: (name, _prov, full, count) =>
       `Find ${count} verified mosques in ${name}, ${full}. View verified addresses, municipal map coordinates, and calculated daily prayer times.`,
   },
+  kitchener: {
+    title: (name, prov, count) => `Mosques in ${name}, ${prov} (${count} Locations)`,
+    description: (name, _prov, full, count) =>
+      `Find ${count} verified mosques and Islamic centers in ${name}, ${full}. View verified addresses, postal codes, municipal map coordinates, and calculated daily prayer times.`,
+  },
 };
 
 /**

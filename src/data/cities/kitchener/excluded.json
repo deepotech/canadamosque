@@ -1,0 +1,16 @@
+[
+  {
+    "canonicalId": "staging-kit-6",
+    "name": "Al-Huda Kitchener-Waterloo School (MAC)",
+    "address": "160 Courtland Ave E, Kitchener, ON N2G 3M6",
+    "publicationStatus": "EXCLUDED",
+    "reason": "EDUCATIONAL_ONLY (part-time Saturday weekend school JK–Grade 8 + teens per https://schools.macnet.ca/alhudakw/; not a public daily mosque)."
+  },
+  {
+    "canonicalId": "staging-kit-7",
+    "name": "Wilmot Muslim Centre",
+    "address": "1000 Knechtel Ct, Wilmot, ON N0B 1E0",
+    "publicationStatus": "EXCLUDED",
+    "reason": "OUTSIDE_TARGET_MUNICIPALITY (located in Township of Wilmot, ON; out of scope for Kitchener)."
+  }
+]

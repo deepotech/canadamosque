@@ -1,0 +1,173 @@
+[
+  {
+    "id": "mosque-kit-1",
+    "sourceIndex": 0,
+    "name": "Kitchener Masjid (MAC)",
+    "slug": "kitchener-masjid-mac-kitchener",
+    "address": {
+      "raw": "1017 Victoria St N, Kitchener, ON N2B 3C7",
+      "streetAddress": "1017 Victoria St N",
+      "city": "Kitchener",
+      "province": "ON",
+      "postalCode": {
+        "raw": "N2B 3C7",
+        "normalized": "N2B 3C7"
+      },
+      "country": "CA"
+    },
+    "coordinates": {
+      "latitude": 43.4648,
+      "longitude": -80.46039
+    },
+    "phone": null,
+    "website": "https://centres.macnet.ca/kitchenermasjid/",
+    "classification": "MOSQUE",
+    "classificationReason": "Verified public mosque via official MAC website (https://centres.macnet.ca/kitchenermasjid/) and Phase 55 audit (staging-kit-1).",
+    "openingHours": null,
+    "facilities": {
+      "wuduArea": null,
+      "womenPrayerSection": null,
+      "parkingAvailable": null,
+      "wheelchairAccessible": null,
+      "dailyPrayersHeld": null,
+      "notes": null
+    },
+    "qualityFlags": [
+      "MISSING_PHONE",
+      "MISSING_HOURS"
+    ],
+    "duplicateRelations": [],
+    "publicationStatus": "PUBLISHED",
+    "publicationReason": "Approved in Phase 55 (staging-kit-1) with official MAC website verification (CRA 880495163RR0001) and StatCan ODA_ON_v1 v1.0 (City of Kitchener, id: d53c302e41d76c81ca6f, group_id: 4688496, source_id: 946023) municipal address-point coordinates. Licensed under OGL–Canada and OGL–City of Kitchener v1.",
+    "provenance": {
+      "sourceFile": "PHASE_55_KITCHENER_CLOSURE.md",
+      "sourceIndex": 0,
+      "sourceName": "official_verification",
+      "cid": null,
+      "placeId": null,
+      "rawCategoryName": "MOSQUE",
+      "rawCategories": [
+        "MOSQUE"
+      ],
+      "rating": null,
+      "reviewsCount": null,
+      "coordinateSource": "Statistics Canada ODA_ON_v1 v1.0 (The Corporation of the City of Kitchener)",
+      "coordinatePrecisionNote": "Municipal address / parcel point (not confirmed building entrance); ODA id: d53c302e41d76c81ca6f, group_id: 4688496, source_id: 946023, released 2021-04-29 (municipal download 2021-01-15).",
+      "ingestedAt": "2026-12-19T00:00:00.000Z"
+    }
+  },
+  {
+    "id": "mosque-kit-2",
+    "sourceIndex": 1,
+    "name": "Al-Salaam Islamic Centre",
+    "slug": "al-salaam-islamic-centre-kitchener",
+    "address": {
+      "raw": "585 Queen St S, Kitchener, ON N2G 4S4",
+      "streetAddress": "585 Queen St S",
+      "city": "Kitchener",
+      "province": "ON",
+      "postalCode": {
+        "raw": "N2G 4S4",
+        "normalized": "N2G 4S4"
+      },
+      "country": "CA"
+    },
+    "coordinates": {
+      "latitude": 43.44307,
+      "longitude": -80.49543
+    },
+    "phone": null,
+    "website": "https://www.alsalaam.ca/",
+    "classification": "ISLAMIC_CENTER",
+    "classificationReason": "Verified Islamic centre and public mosque via official website (https://www.alsalaam.ca/) and Phase 55 audit (staging-kit-2). Relocated to 585 Queen St S (opened June 25, 2026); former 300 Mill St site retired after July 2025 fire.",
+    "openingHours": null,
+    "facilities": {
+      "wuduArea": null,
+      "womenPrayerSection": null,
+      "parkingAvailable": null,
+      "wheelchairAccessible": null,
+      "dailyPrayersHeld": null,
+      "notes": null
+    },
+    "qualityFlags": [
+      "MISSING_PHONE",
+      "MISSING_HOURS"
+    ],
+    "duplicateRelations": [],
+    "publicationStatus": "PUBLISHED",
+    "publicationReason": "Approved in Phase 55 (staging-kit-2) at current address 585 Queen St S, Kitchener, ON N2G 4S4 (former 300 Mill St retired; no unit number appended from clustered ODA rows) with StatCan ODA_ON_v1 v1.0 (City of Kitchener, id: c117dd6c50b49e73e08f, group_id: 4739397, source_id: 888800) municipal address-point coordinates. Licensed under OGL–Canada and OGL–City of Kitchener v1.",
+    "provenance": {
+      "sourceFile": "PHASE_55_KITCHENER_CLOSURE.md",
+      "sourceIndex": 1,
+      "sourceName": "official_verification",
+      "cid": null,
+      "placeId": null,
+      "rawCategoryName": "ISLAMIC_CENTER",
+      "rawCategories": [
+        "ISLAMIC_CENTER"
+      ],
+      "rating": null,
+      "reviewsCount": null,
+      "coordinateSource": "Statistics Canada ODA_ON_v1 v1.0 (The Corporation of the City of Kitchener)",
+      "coordinatePrecisionNote": "Municipal address / parcel point (not confirmed building entrance); ODA id: c117dd6c50b49e73e08f, group_id: 4739397, source_id: 888800, released 2021-04-29 (municipal download 2021-01-15). Unnumbered municipal point selected from 7 clustered rows within 8.95 m.",
+      "ingestedAt": "2026-12-19T00:00:00.000Z"
+    }
+  },
+  {
+    "id": "mosque-kit-3",
+    "sourceIndex": 2,
+    "name": "Al Zahra Shia Association of Waterloo Region",
+    "slug": "al-zahra-shia-association-of-waterloo-region-kitchener",
+    "address": {
+      "raw": "204 Madison Ave S, Kitchener, ON N2G 3M8",
+      "streetAddress": "204 Madison Ave S",
+      "city": "Kitchener",
+      "province": "ON",
+      "postalCode": {
+        "raw": "N2G 3M8",
+        "normalized": "N2G 3M8"
+      },
+      "country": "CA"
+    },
+    "coordinates": {
+      "latitude": 43.44135,
+      "longitude": -80.48735
+    },
+    "phone": null,
+    "website": "https://www.alzahra.ca/",
+    "classification": "ISLAMIC_CENTER",
+    "classificationReason": "Verified Shia Islamic centre via official website (https://www.alzahra.ca/, CRA 790942874RR0001) and Phase 55 audit (staging-kit-4). Postal code N2G 3M8 verified verbatim from alzahra.ca and property/charity records (staging N2G 3M7 belongs to odd-side 207 Madison Ave S).",
+    "openingHours": null,
+    "facilities": {
+      "wuduArea": null,
+      "womenPrayerSection": null,
+      "parkingAvailable": null,
+      "wheelchairAccessible": null,
+      "dailyPrayersHeld": null,
+      "notes": null
+    },
+    "qualityFlags": [
+      "MISSING_PHONE",
+      "MISSING_HOURS"
+    ],
+    "duplicateRelations": [],
+    "publicationStatus": "PUBLISHED",
+    "publicationReason": "Approved in Phase 55 (staging-kit-4) with official website verification (https://www.alzahra.ca/, CRA 790942874RR0001), resolved postal code N2G 3M8, and StatCan ODA_ON_v1 v1.0 (City of Kitchener, id: ccb634135da156d8fbca, group_id: 4708222, source_id: 879379) municipal address-point coordinates. Licensed under OGL–Canada and OGL–City of Kitchener v1.",
+    "provenance": {
+      "sourceFile": "PHASE_55_KITCHENER_CLOSURE.md",
+      "sourceIndex": 2,
+      "sourceName": "official_verification",
+      "cid": null,
+      "placeId": null,
+      "rawCategoryName": "ISLAMIC_CENTER",
+      "rawCategories": [
+        "ISLAMIC_CENTER"
+      ],
+      "rating": null,
+      "reviewsCount": null,
+      "coordinateSource": "Statistics Canada ODA_ON_v1 v1.0 (The Corporation of the City of Kitchener)",
+      "coordinatePrecisionNote": "Municipal address / parcel point (not confirmed building entrance); ODA id: ccb634135da156d8fbca, group_id: 4708222, source_id: 879379, released 2021-04-29 (municipal download 2021-01-15).",
+      "ingestedAt": "2026-12-19T00:00:00.000Z"
+    }
+  }
+]

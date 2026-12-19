@@ -1,0 +1,16 @@
+[
+  {
+    "canonicalId": "staging-kit-3",
+    "name": "Al-Falah Islamic Centre (Kitchener)",
+    "address": "565 Trillium Dr #6, Kitchener, ON N2R 1J4",
+    "publicationStatus": "REVIEW_REQUIRED",
+    "reason": "Standalone official website (http://www.alfalahkitchener.org) not directly confirmed in Phase 54/55 verification; requires direct browser verification before upgrading."
+  },
+  {
+    "canonicalId": "staging-kit-5",
+    "name": "Umul Qura Learning Centre & Masjid",
+    "address": "300 Victoria St N, Kitchener, ON N2H 6R9",
+    "publicationStatus": "REVIEW_REQUIRED",
+    "reason": "Dual-use Quran/education centre and masjid in multi-tenant building (19 ODA rows); requires explicit dual-use scope decision and verified unit number."
+  }
+]

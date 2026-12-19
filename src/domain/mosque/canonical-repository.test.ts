@@ -6,7 +6,7 @@ describe("CanonicalMosqueRepository", () => {
 
   it("loads only published records from canonical dataset", async () => {
     const list = await repo.list();
-    expect(list.length).toBe(342);
+    expect(list.length).toBe(345);
     // Every record in published list must be an active mosque domain entity
     for (const m of list) {
       expect(m.status).toBe("ACTIVE");

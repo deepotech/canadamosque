@@ -21,7 +21,7 @@ describe("Phase 9 — Multi-City Canada SEO & Discovery Architecture", () => {
 
   describe("1. Centralized Domain City Configuration", () => {
     it("defines exactly 9 supported Canadian cities", () => {
-      expect(SUPPORTED_CITY_SLUGS).toHaveLength(12);
+      expect(SUPPORTED_CITY_SLUGS).toHaveLength(13);
       const expectedCities = [
         "toronto",
         "ottawa",
@@ -59,7 +59,7 @@ describe("Phase 9 — Multi-City Canada SEO & Discovery Architecture", () => {
   describe("2. Canonical Repository Canada Aggregation", () => {
     it("aggregates exactly 331 published canonical records across Canada", async () => {
       const all = await repo.list();
-      expect(all.length).toBe(342);
+      expect(all.length).toBe(345);
     });
 
     it("has 0 duplicate slugs across all 331 published records", async () => {
@@ -69,7 +69,7 @@ describe("Phase 9 — Multi-City Canada SEO & Discovery Architecture", () => {
         expect(slugSet.has(m.slug)).toBe(false);
         slugSet.add(m.slug);
       }
-      expect(slugSet.size).toBe(342);
+      expect(slugSet.size).toBe(345);
     });
 
     it("matches exact city breakdown for all 9 Canadian metropolises", async () => {
@@ -209,10 +209,10 @@ describe("Phase 9 — Multi-City Canada SEO & Discovery Architecture", () => {
 
     it("ensures all 331 published profiles map to a valid, supported canonical area route with 0 404 links", async () => {
       const all = await repo.list();
-      expect(all.length).toBe(342);
+      expect(all.length).toBe(345);
 
       const supportedAreaSlugs = new Set([
-        "toronto", "ottawa", "mississauga", "brampton", "vancouver", "calgary", "edmonton", "montreal", "winnipeg", "london", "surrey", "hamilton",
+        "toronto", "ottawa", "mississauga", "brampton", "vancouver", "calgary", "edmonton", "montreal", "winnipeg", "london", "surrey", "hamilton", "kitchener",
         "scarborough", "north-york", "etobicoke", "east-york", "york"
       ]);
 

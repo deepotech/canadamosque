@@ -562,6 +562,37 @@ export const CANADIAN_CITY_REGISTRY: Record<string, UnifiedCityConfig> = {
       minMosqueCount: 5,
     },
   },
+  kitchener: {
+    slug: "kitchener",
+    name: "Kitchener",
+    displayName: "Kitchener, ON",
+    province: "ON",
+    provinceFullName: "Ontario",
+    timezone: "America/Toronto",
+    idPrefix: "kit",
+    rawFilePath: "data/staging/phase-10-six-cities/kitchener.json",
+    outputDir: "src/data/cities/kitchener",
+    publicationStatus: "PUBLISHED",
+    canonicalCityUrl: "/cities/kitchener",
+    canonicalMosqueRoute: "/mosques/kitchener",
+    canonicalPrayerRoute: "/prayer-times/kitchener",
+    representativeCoordinates: {
+      latitude: 43.4516,
+      longitude: -80.4925,
+    },
+    geoBounds: {
+      minLat: 43.36,
+      maxLat: 43.52,
+      minLng: -80.58,
+      maxLng: -80.4,
+    },
+    knownMunicipalities: ["Kitchener"],
+    pipelineMunicipalities: ["Kitchener"],
+    metroRegion: "Region of Waterloo",
+    seo: {
+      minMosqueCount: 5,
+    },
+  },
 };
 
 export function getAllRegistryCities(): UnifiedCityConfig[] {

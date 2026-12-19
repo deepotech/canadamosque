@@ -134,6 +134,14 @@ const CITY_DESCRIPTIONS: Record<
     localAreasLabel: "Hamilton, ON Coverage",
     localAreas: ["Hamilton"],
   },
+  kitchener: {
+    intro: (count) =>
+      `Kitchener's Muslim community is served by ${count} verified mosques and Islamic centers in the Region of Waterloo, Ontario. Each listing reflects verified official institution details and municipal address coordinates.`,
+    subtext:
+      "View verified street addresses, postal codes, municipal address coordinates, and daily solar prayer times calculated for Kitchener, Ontario. Unverified schedules or facilities are omitted rather than assumed.",
+    localAreasLabel: "Kitchener, ON Coverage",
+    localAreas: ["Kitchener"],
+  },
 };
 
 export function generateStaticParams() {
@@ -495,6 +503,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
           const isSurrey = primarySource.includes("Surrey");
           const isHamilton = primarySource.includes("Hamilton");
           const isLondon = primarySource.includes("London");
+          const isKitchener = primarySource.includes("Kitchener");
 
           return (
             <section
@@ -522,6 +531,12 @@ export default async function CityLandingPage({ params }: CityPageProps) {
                   )}
                   {isLondon && (
                     <p>Contains information sourced from the open data portal of the City of London.</p>
+                  )}
+                  {isKitchener && (
+                    <p>
+                      Contains information licensed under the Open Government Licence - The
+                      Corporation of the City of Kitchener.
+                    </p>
                   )}
                 </>
               )}

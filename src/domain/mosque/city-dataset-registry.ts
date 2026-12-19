@@ -45,6 +45,9 @@ export const CITY_DATASET_LOADERS: Record<string, CityDatasetLoader> = {
   hamilton: async () =>
     ((await import("@/data/cities/hamilton/published.json")).default ||
       (await import("@/data/cities/hamilton/published.json"))) as unknown as ProcessedMosqueRecord[],
+  kitchener: async () =>
+    ((await import("@/data/cities/kitchener/published.json")).default ||
+      (await import("@/data/cities/kitchener/published.json"))) as unknown as ProcessedMosqueRecord[],
 };
 
 /**
